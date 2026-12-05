@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.*
+
+# Local runtime state (operator continuity only — never commit)
+nebula_local/
+.nebula/
+aiw_local/
+*.local.md
+
+# Logs / CI reports
+logs/
+*.log
+npm-debug.log*
+ci-reports/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
