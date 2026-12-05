@@ -63,12 +63,17 @@ async function waitForBoot(child, tries = 40) {
     // Body sanity: meta must name the app, giggers must be a list.
     const meta = await (await fetch(`${BASE}/api/giggit/meta`)).json();
     const giggers = await (await fetch(`${BASE}/api/giggit/giggers`)).json();
+    const gigs = await (await fetch(`${BASE}/api/giggit/gigs`)).json();
     if (typeof meta === 'object' && meta !== null) {
       console.log('PASS meta body is an object');
     } else { console.error('FAIL meta body is not an object'); failed++; }
-    if (Array.isArray(giggers)) {
-      console.log(`PASS giggers body is a list (${giggers.length} entries)`);
-    } else { console.error('FAIL giggers body is not a list'); failed++; }
+    // Endpoints return envelopes: {"giggers": [...]}, {"gigs": [...]}.
+    if (giggers && Array.isArray(giggers.giggers)) {
+      console.log(`PASS giggers envelope holds a list (${giggers.giggers.length} entries)`);
+    } else { console.error('FAIL giggers envelope has no list'); failed++; }
+    if (gigs && Array.isArray(gigs.gigs)) {
+      console.log(`PASS gigs envelope holds a list (${gigs.gigs.length} entries)`);
+    } else { console.error('FAIL gigs envelope has no list'); failed++; }
     console.log(failed === 0 ? 'SMOKE PASS (all checks green)' : `SMOKE FAIL (${failed} checks failed)`);
     process.exitCode = failed === 0 ? 0 : 1;
   } finally {
